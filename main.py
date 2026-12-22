@@ -17,7 +17,7 @@ from time import sleep
 
 def main():
  
-    spi = SPI(0,sck=Pin(2),mosi=Pin(3))
+    spi = SPI(0,baudrate=10_000_000,sck=Pin(2),mosi=Pin(3))
     cs = Pin(5, Pin.OUT)
     display = max7219.Matrix8x8(spi, cs, NUM_OF_MATRIX)
     display.brightness(1)
@@ -39,8 +39,7 @@ def main():
         sleep(0.3)
         
         # display pac-man
-        my_matrix.clear()
-        my_matrix.pacman(hiragana.PACMAN)
+        my_matrix.pacman(hiragana.PACMAN)  # pacman() clears first
         sleep(0.3)
 
         # display welcome to JBF in English
@@ -60,7 +59,8 @@ def main():
         my_matrix.matrix_scroll(DOWN, 4)
         sleep(0.3)
         
-        # display space invader
+        # display space invader, wiggling in place, then scroll through
+        my_matrix.invader(hiragana.INVADER_ANIM)
         for kana in hiragana.INVADERS:
             my_matrix.render_kana(kana)
             my_matrix.matrix_scroll(UP)
@@ -77,7 +77,7 @@ def main():
         sleep(0.3)
         
         # display obey in English
-        for kana in hiragana.OBEY_2:
+        for kana in hiragana.OBEY_EN:
             my_matrix.render_kana(kana)
             sleep(0.3)
             my_matrix.matrix_scroll(DOWN)
@@ -85,7 +85,7 @@ def main():
         sleep(0.3)
         
         # display obey in Japanese
-        for kana in hiragana.OBEY:
+        for kana in hiragana.OBEY_JP:
             my_matrix.render_kana(kana)
             my_matrix.matrix_scroll(UP)
         

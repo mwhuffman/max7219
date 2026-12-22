@@ -53,6 +53,7 @@ class Matrix8x8:
         self.cs.init(cs.OUT, True)
         self.buffer = bytearray(8 * num)
         self.num = num
+        self._row_buf = bytearray(2 * num)  # reused by show(): no per-call allocation
         fb = framebuf.FrameBuffer(self.buffer, 8 * num, 8, framebuf.MONO_HLSB)
         self.framebuf = fb
         # Provide methods for accessing FrameBuffer graphics primitives. This is a workround
@@ -92,8 +93,11 @@ class Matrix8x8:
         self._write(_INTENSITY, value)
 
     def show(self):
+        row_buf = self._row_buf
         for y in range(8):
-            self.cs(0)
             for m in range(self.num):
-                self.spi.write(bytearray([_DIGIT0 + y, self.buffer[(y * self.num) + m]]))
+                row_buf[2 * m] = _DIGIT0 + y
+                row_buf[2 * m + 1] = self.buffer[(y * self.num) + m]
+            self.cs(0)
+            self.spi.write(row_buf)
             self.cs(1)
