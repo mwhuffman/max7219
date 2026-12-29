@@ -10,4 +10,4 @@ https://youtu.be/PYawGcoHmOk?si=CvygzyXGhSdzLOJE
 
 - `giga_sim/` – Arduino Giga, 32x8 dot matrix on the display
 - `nesso_sim/` – Arduino Nesso N1, 32x8 dot matrix on the LCD
-- `unoq_sim/` – Arduino UNO Q, port of `main.py` on the built-in 13x8 LED matrix (Arduino_LED_Matrix library)
+- `uno-q_sim/` – Arduino UNO Q, port of `main.py` on the built-in 13x8 LED matrix (Arduino_LED_Matrix library)
