@@ -5,3 +5,9 @@ Code used to drive a LEGO Dot Matrix signage Neo Kobe (New Hashima) display for 
 
 Video here:
 https://youtu.be/PYawGcoHmOk?si=CvygzyXGhSdzLOJE
+
+## Simulators
+
+- `giga_sim/` – Arduino Giga, 32x8 dot matrix on the display
+- `nesso_sim/` – Arduino Nesso N1, 32x8 dot matrix on the LCD
+- `unoq_sim/` – Arduino UNO Q, port of `main.py` on the built-in 13x8 LED matrix (Arduino_LED_Matrix library)
